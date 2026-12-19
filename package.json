@@ -1,17 +1,20 @@
 {
   "name": "sharrowkin-provider",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "type": "module",
   "bb": {
     "name": "Sharrowkin",
     "description": "BB chats on the Sharrowkin desktop app agent (UI-driven ACP adapter).",
-    "branding": { "icon": "./icons/sharrowkin.svg" },
+    "branding": {
+      "icon": "./icons/sharrowkin.svg"
+    },
     "server": "./server.mjs",
     "host": "./host.mjs",
     "skills": []
   },
   "dependencies": {
-    "@get-bb/plugin-sdk": "0.6.132"
+    "@get-bb/plugin-sdk": "0.6.132",
+    "zod": "^4.6.5"
   },
   "engines": {
     "bb": ">=0.49"
