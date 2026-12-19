@@ -1,0 +1,14 @@
+{
+  "name": "sharrowkin-provider",
+  "version": "0.1.0",
+  "type": "module",
+  "bb": {
+    "name": "Sharrowkin",
+    "description": "BB chats on the Sharrowkin desktop app agent (UI-driven ACP adapter).",
+    "server": "./server.mjs",
+    "skills": []
+  },
+  "engines": {
+    "bb": ">=0.49"
+  }
+}
