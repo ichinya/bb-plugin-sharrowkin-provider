@@ -5,6 +5,7 @@
   "bb": {
     "name": "Sharrowkin",
     "description": "BB chats on the Sharrowkin desktop app agent (UI-driven ACP adapter).",
+    "branding": { "icon": "./icons/sharrowkin.svg" },
     "server": "./server.mjs",
     "skills": []
   },
