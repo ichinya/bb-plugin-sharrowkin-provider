@@ -20,6 +20,7 @@ export default async function plugin(bb) {
       experimental_visibility: "always",
       experimental_bridgeOptions: {
         acpLaunchSpec: { displayName: "Sharrowkin", command: "node", args: [ADAPTER], env: {} },
+        acpDialect: "acp",
       },
       models: { scope: "host" },
       maintenance: { health: false, usage: false, installation: false },

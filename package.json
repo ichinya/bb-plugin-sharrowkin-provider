@@ -7,7 +7,11 @@
     "description": "BB chats on the Sharrowkin desktop app agent (UI-driven ACP adapter).",
     "branding": { "icon": "./icons/sharrowkin.svg" },
     "server": "./server.mjs",
+    "host": "./host.mjs",
     "skills": []
+  },
+  "dependencies": {
+    "@get-bb/plugin-sdk": "0.6.132"
   },
   "engines": {
     "bb": ">=0.49"
