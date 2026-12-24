@@ -9,14 +9,20 @@ const ADAPTER = "D:/Projects/bb-plugin-zcode/sharrowkin-acp/bin/sharrowkin-acp.m
 // Cold-cache fallback: the live model/list probe (UIA into the app) is
 // precise, but machines without the Sharrowkin app would leave the picker
 // empty. The app's own menu remains the source of truth at session time.
+const EFFORTS = [
+  { reasoningEffort: "low", label: "Низкий", description: "Быстро: мелкие правки и вопросы" },
+  { reasoningEffort: "medium", label: "Средний", description: "Обычные задачи и новые функции" },
+  { reasoningEffort: "high", label: "Высокий", description: "Сложные задачи и большие правки" },
+  { reasoningEffort: "max", label: "Максимум", description: "Самое сложное: дольше всего" },
+];
 const FALLBACK_MODELS = ["GLM 5.3 Flash", "GPT 6.1 Sol", "GPT 6 Astra", "GPT 6 Sol", "GPT 6 Luna", "Hunyuan 4 Preview"]
   .map((name, index) => ({
     id: name,
     displayName: name,
     description: "Модель агента Sharrowkin",
-    defaultReasoningEffort: "medium",
+    defaultReasoningEffort: "high",
     isDefault: index === 0,
-    supportedReasoningEfforts: [{ reasoningEffort: "medium", label: "Medium", description: "Уровень задаётся в приложении Sharrowkin" }],
+    supportedReasoningEfforts: EFFORTS,
   }));
 
 export default async function plugin(bb) {
@@ -45,12 +51,17 @@ export default async function plugin(bb) {
         supportsNativeUserQuestion: false,
         fork: "none",
         permissionModes: ["full"],
-        reasoningLevels: ["medium"],
+        reasoningLevels: ["low", "medium", "high", "max"],
         supportsManualCompaction: false,
         supportsThreadArchive: false,
         supportsThreadRename: false,
       },
-      reasoningLevels: [{ id: "medium", label: "Medium" }],
+      reasoningLevels: [
+        { id: "low", label: "Низкий" },
+        { id: "medium", label: "Средний" },
+        { id: "high", label: "Высокий" },
+        { id: "max", label: "Максимум" },
+      ],
       composerActions: [],
     });
   };
