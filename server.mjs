@@ -6,6 +6,17 @@ import { LIST, GET, rpcContract, hostContract } from "./usage-contract.mjs";
 
 const ADAPTER = "D:/Projects/bb-plugin-zcode/sharrowkin-acp/bin/sharrowkin-acp.mjs";
 
+// Cold-cache fallback: the live model/list probe (UIA into the app) is
+// precise, but machines without the Sharrowkin app would leave the picker
+// empty. The app's own menu remains the source of truth at session time.
+const FALLBACK_MODELS = ["GLM 5.3 Flash", "GPT 6.1 Sol", "GPT 6 Astra", "GPT 6 Sol", "GPT 6 Luna", "Hunyuan 4 Preview"]
+  .map((name, index) => ({
+    id: name,
+    displayName: name,
+    description: "Модель агента Sharrowkin",
+    supportedReasoningEfforts: [{ reasoningEffort: "medium", label: "Medium", description: "Уровень задаётся в приложении Sharrowkin" }],
+  }));
+
 export default async function plugin(bb) {
   let registered;
   const register = () => {
@@ -25,7 +36,7 @@ export default async function plugin(bb) {
         acpLaunchSpec: { displayName: "Sharrowkin", command: "node", args: [ADAPTER], env: {} },
         acpDialect: "acp",
       },
-      models: { scope: "host" },
+      models: { fallback: FALLBACK_MODELS, scope: "host" },
       maintenance: { health: false, usage: true, installation: false },
       capabilities: {
         supportsServiceTier: false,
