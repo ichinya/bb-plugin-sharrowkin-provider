@@ -10,11 +10,12 @@ const ADAPTER = "D:/Projects/bb-plugin-zcode/sharrowkin-acp/bin/sharrowkin-acp.m
 // precise, but machines without the Sharrowkin app would leave the picker
 // empty. The app's own menu remains the source of truth at session time.
 const FALLBACK_MODELS = ["GLM 5.3 Flash", "GPT 6.1 Sol", "GPT 6 Astra", "GPT 6 Sol", "GPT 6 Luna", "Hunyuan 4 Preview"]
-  .map((name) => ({
+  .map((name, index) => ({
     id: name,
     displayName: name,
     description: "Модель агента Sharrowkin",
     defaultReasoningEffort: "medium",
+    isDefault: index === 0,
     supportedReasoningEfforts: [{ reasoningEffort: "medium", label: "Medium", description: "Уровень задаётся в приложении Sharrowkin" }],
   }));
 
